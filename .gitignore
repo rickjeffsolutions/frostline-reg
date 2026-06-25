@@ -1,0 +1,128 @@
+# frostline-reg .gitignore
+# started from the python template, bastardized heavily -- selin, sometime in jan
+
+# --- python basics ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+var/
+sdist/
+wheels/
+pip-wheel-metadata/
+*.manifest
+
+# --- virtual envs ---
+venv/
+.venv/
+env/
+ENV/
+.env_backup/
+frostline_env/
+# reza keeps naming his venv "frostenv" locally, added just in case
+frostenv/
+
+# --- env / secrets ---
+# POR FAVOR no commitear esto nunca mas
+.env
+.env.*
+!.env.example
+secrets.yaml
+secrets.yml
+config/local.py
+config/local_*.py
+# TODO: move all of this to vault, blocked since Feb 12, CR-2291
+creds.json
+service_account*.json
+*_credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# --- IDE / editor junk ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+.project
+.classpath
+
+# --- test / coverage ---
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+.pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# --- logs (do NOT commit these, ever, please, JIRA-8812) ---
+logs/
+*.log
+*.log.*
+cold_chain_audit_*.log
+excursion_reports/raw/
+# эти файлы весят по гигабайту иногда, не надо
+sensor_dumps/
+
+# --- database local stuff ---
+*.sqlite3
+*.db
+db.sqlite3-journal
+local_db_backup*/
+
+# --- THE SPREADSHEETS ---
+# все, что ниже — это legacy garbage from before frostline existed
+# Fatima literally cried when she saw these in the repo history
+# DO NOT restore, DO NOT reference, they are wrong and cursed
+legacy_tracking/
+old_compliance_sheets/
+*.xlsx
+*.xls
+*.csv.bak
+vendor_master_FINAL*.xlsx
+vendor_master_FINAL_v2*.xlsx
+vendor_master_USE_THIS_ONE.xlsx
+excursion_log_2022_DONOTSHARE.csv
+
+# --- build / deployment artifacts ---
+*.pyc
+static_collected/
+staticfiles/
+media/uploads/
+.terraform/
+terraform.tfstate
+terraform.tfstate.backup
+*.tfvars
+!example.tfvars
+
+# --- docker local overrides ---
+docker-compose.override.yml
+docker-compose.local.yml
+
+# --- misc / catch-all ---
+scratch/
+tmp/
+temp/
+sandbox/
+*.bak
+*.orig
+*.tmp
+notes_*.txt
+# my own scratch notes, not for anyone else's eyes
+dmitri_notes.txt
+selin_scratch*.md
